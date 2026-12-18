@@ -1,0 +1,47 @@
+data_reader_method: image_folder_data_reader
+# device_engine: C1200
+device_engine: A1000B0
+image_process_config:
+  mean:
+  - 123.675
+  - 116.28
+  - 103.53
+  scale:
+  - 0.017333984375
+  - 0.017578125
+  - 0.017578125
+  source_image_format: RGB
+  target_image_format: RGB
+input_data_set_path: ./calibrate_data/stdc
+model_name: stdc
+# json_mode: all
+output_order:
+  output: WHD
+
+model_path: ./assets/stdc/stdc_480x640.onnx
+net_batch_size: 1
+non_image_input: false
+resume_from_breakpoint: true
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  convert_avgpool_to_dsp:
+  - /cp/AveragePool
+  stage_name: graph_optimization_stage
+- priority: 300
+  accuracy_level: 1
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+# - priority: 1100
+#   stage_name: hardware_testing_stage
+- priority: 1500
+  stage_name: userland_stage
+user_auto_test: false
