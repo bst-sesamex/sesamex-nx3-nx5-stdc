@@ -6,14 +6,14 @@ Use the SDK container supplied for the target platform. Run platform examples se
 
 ## SDK Cross-Compilation
 Cross-compile inside the SDK Docker container for the target platform.
-- A1000
+- NX-3000-D008-M
 Use the `A1000 SDK` container:
 ```bash
 cd runtime/cpp
 source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk
 ./build.sh a1000
 ```
-- C1200
+- NX-5000-D016-M
 Use the `C1200 SDK` container:
 ```bash
 cd runtime/cpp
@@ -27,8 +27,8 @@ Build artifacts include:
 
 | File | Description |
 |------|-------------|
-| `../prebuild/stdc-a1000` | AArch64 ELF executable for running on A1000 boards |
-| `../prebuild/stdc-c1200` | AArch64 ELF executable for running on C1200 boards |
+| `../prebuild/stdc-a1000` | AArch64 ELF executable for running on NX-3000-D008-M boards |
+| `../prebuild/stdc-c1200` | AArch64 ELF executable for running on NX-5000-D016-M boards |
 
 > Always rebuild after switching runtime versions; headers must match the on-board runtime version (`libbsnnrt.so.0` by default).
 

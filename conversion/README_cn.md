@@ -24,9 +24,9 @@
 使用 BSTNNX 8.3.1 示例配置。ONNX 已放在 assets/stdc/；请自行创建 calibrate_data/stdc/ 并放入相关图片文件, 从仓库根目录执行:
 ```shell
 cd conversion
-# Kalos A1000
+# NX-3000-D008-M
 bstnnx_run --config configs/a1000/stdc_a1000.yaml
-# Aura C1200
+# NX-5000-D016-M
 bstnnx_run --config configs/c1200/stdc_c1200.yaml
 ```
 

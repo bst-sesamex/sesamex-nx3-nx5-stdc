@@ -2,7 +2,9 @@
 
 # STDC 模型说明
 
-本目录给出 STDC sample 在 Black Sesame Aura / Kalos 平台上的部署说明, 包括模型转换、模型包使用、运行时推理与评测说明。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
+
+本目录给出 STDC 示例的部署说明，包括模型转换、模型包使用、运行时推理与评测说明。
 
 ## 算法概述
 - 任务: 语义分割
@@ -16,7 +18,7 @@
 
 每个模型包使用随机输入，batch 为 1。首次预热后，在板端用单调时钟仅测量 `bsnn_run` 和 `bsnn_wait`，不计输入复制、显式内存同步及 CPU 前后处理。每轮执行 N 次并计算平均时延，取 3 轮平均时延的中位数。折算 FPS 为 1000 除以时延（毫秒）。
 
-| 模型 | 包数 | NX-3 A1000（ms / 折算 FPS） | NX-5 C1200（ms / 折算 FPS） |
+| 模型 | 包数 | NX-3000-D008-M (ms / FPS) | NX-5000-D016-M (ms / FPS) |
 |---|---:|---:|---:|
 | `stdc` | 1 | 6.053 / 165.20 ([1](benchmarks/a1000/stdc-a1000/performance.md)) | 3.775 / 264.92 ([1](benchmarks/c1200/stdc-c1200/performance.md)) |
 
@@ -42,7 +44,7 @@
 
 ## 快速开始
 
-将完整仓库复制到目标板并保留目录结构和执行权限。Kalos 使用 A1000，Aura 使用 C1200。板端需安装 libbsnnrt 0.13.0。Python 示例还需要与系统镜像匹配的 PyBSNN、NumPy 和 OpenCV。以下命令在板端仓库根目录分别执行，任选所需示例。
+将完整仓库复制到目标板并保留目录结构和执行权限。NX-3000-D008-M 使用 `a1000`，NX-5000-D016-M 使用 `c1200`。板端需安装 libbsnnrt 0.13.0。Python 示例还需要与系统镜像匹配的 PyBSNN、NumPy 和 OpenCV。以下命令在板端仓库根目录分别执行，任选所需示例。
 
 ### Python
 
@@ -63,9 +65,9 @@
 在目标板配套的 SDK 容器内，从仓库根目录选择对应平台的一条命令。
 
 ```bash
-# Aura C1200
+# NX-5000-D016-M
 (cd runtime/cpp && source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk && bash build.sh c1200)
-# Kalos A1000
+# NX-3000-D008-M
 (cd runtime/cpp && source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk && bash build.sh a1000)
 ```
 

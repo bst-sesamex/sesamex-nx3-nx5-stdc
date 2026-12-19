@@ -24,9 +24,9 @@ Prepare the calibration image folder specified by `input_data_set_path` in the Y
 Use the BSTNNX 8.3.1 example configuration. The ONNX model is located in assets/stdc/; create `calibrate_data/stdc/` and populate it with representative images, then run from the repository root:
 ```shell
 cd conversion
-# Kalos A1000
+# NX-3000-D008-M
 bstnnx_run --config configs/a1000/stdc_a1000.yaml
-# Aura C1200
+# NX-5000-D016-M
 bstnnx_run --config configs/c1200/stdc_c1200.yaml
 ```
 

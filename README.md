@@ -2,7 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # STDC Model Guide
 
-This directory provides deployment instructions for the STDC sample on Black Sesame Aura / Kalos platforms, including model conversion, model packages, runtime inference, and evaluation references.
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
+
+This directory provides deployment instructions for the STDC sample, including model conversion, model packages, runtime inference, and evaluation references.
 
 ## Overview
 - Task: Semantic Segmentation
@@ -16,7 +18,7 @@ See [LICENSE](./LICENSE) for this repository’s code license. The [upstream imp
 
 Each package runs with random inputs and batch size 1. After one warm-up, a monotonic clock on the board measures only `bsnn_run` and `bsnn_wait`. Input copies, explicit memory synchronization and CPU pre- and post-processing are excluded. Each of three rounds averages N calls. The reported latency is the median of the three round means. Equivalent FPS is 1000 divided by latency in milliseconds.
 
-| Model | Packages | NX-3 A1000 (ms / equivalent FPS) | NX-5 C1200 (ms / equivalent FPS) |
+| Model | Packages | NX-3000-D008-M (ms / FPS) | NX-5000-D016-M (ms / FPS) |
 |---|---:|---:|---:|
 | `stdc` | 1 | 6.053 / 165.20 ([1](benchmarks/a1000/stdc-a1000/performance.md)) | 3.775 / 264.92 ([1](benchmarks/c1200/stdc-c1200/performance.md)) |
 
@@ -42,7 +44,7 @@ The following demo measurements are separate references. Accuracy results are fr
 
 ## Quick start
 
-Copy the repository to the target board with its directory structure and executable permissions intact. Use A1000 for Kalos and C1200 for Aura. The board needs libbsnnrt 0.13.0. The Python examples also require PyBSNN for the installed image, NumPy and OpenCV. Run each example separately from the repository root on the board.
+Copy the repository to the target board with its directory structure and executable permissions intact. Use `a1000` for NX-3000-D008-M and `c1200` for NX-5000-D016-M. The board needs libbsnnrt 0.13.0. The Python examples also require PyBSNN for the installed image, NumPy and OpenCV. Run each example separately from the repository root on the board.
 
 ### Python
 
@@ -63,9 +65,9 @@ Skip compilation when using the supplied binaries. The launcher selects the pack
 From the repository root in the SDK container supplied for the target board, choose one command for that platform.
 
 ```bash
-# Aura C1200
+# NX-5000-D016-M
 (cd runtime/cpp && source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk && bash build.sh c1200)
-# Kalos A1000
+# NX-3000-D008-M
 (cd runtime/cpp && source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk && bash build.sh a1000)
 ```
 
